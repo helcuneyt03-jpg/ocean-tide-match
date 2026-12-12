@@ -1,0 +1,27 @@
+{
+  "id": 31, "region": 1, "difficulty": 2,
+  "w": 8, "h": 9, "moves": 16, "colors": 4, "seed": 245502,
+  "mask": [
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    ".######."
+  ],
+  "cells": [
+    {"x": 7, "y": 1, "layers": ["block1"]},
+    {"x": 4, "y": 2, "layers": ["source"]},
+    {"x": 5, "y": 3, "layers": ["source"]},
+    {"x": 7, "y": 4, "layers": ["source"]}
+  ],
+  "treasures": [
+    {"kind": "pot", "x": 7, "y": 1, "w": 1, "h": 1}
+  ],
+  "liquid": { "start": 1, "risePerSource": 2, "target": 7 },
+  "goal": "treasure",
+  "stars": [100, 7700, 14500]
+}

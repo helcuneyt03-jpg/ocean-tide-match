@@ -1,0 +1,24 @@
+{
+  "id": 721, "region": 5, "difficulty": 6,
+  "w": 8, "h": 9, "moves": 26, "colors": 5, "seed": 5709612,
+  "mask": [
+    "########",
+    "########",
+    "########",
+    "########",
+    ".######.",
+    "########",
+    "########",
+    "########",
+    "########"
+  ],
+  "cells": [
+    {"x": 0, "y": 3, "layers": ["block2"]},
+    {"x": 3, "y": 4, "layers": ["source"]},
+    {"x": 4, "y": 4, "layers": ["block3"]},
+    {"x": 2, "y": 6, "layers": ["block2"]}
+  ],
+  "liquid": { "start": 1, "risePerSource": 2, "target": 3 },
+  "goal": "score",
+  "stars": [7200, 10200, 19000]
+}

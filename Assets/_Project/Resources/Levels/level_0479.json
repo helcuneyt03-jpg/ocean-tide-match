@@ -1,0 +1,30 @@
+{
+  "id": 479, "region": 4, "difficulty": 5,
+  "w": 8, "h": 9, "moves": 38, "colors": 5, "seed": 3793214,
+  "mask": [
+    ".######.",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    ".######."
+  ],
+  "cells": [
+    {"x": 0, "y": 1, "layers": ["block2"]},
+    {"x": 6, "y": 1, "layers": ["source"]},
+    {"x": 0, "y": 2, "layers": ["block2"]},
+    {"x": 3, "y": 2, "layers": ["source"]},
+    {"x": 5, "y": 3, "layers": ["block2"]},
+    {"x": 6, "y": 3, "layers": ["block2"]}
+  ],
+  "treasures": [
+    {"kind": "chest", "x": 0, "y": 1, "w": 1, "h": 2},
+    {"kind": "chest", "x": 5, "y": 3, "w": 2, "h": 1}
+  ],
+  "liquid": { "start": 1, "risePerSource": 2, "target": 5 },
+  "goal": "treasure",
+  "stars": [100, 12400, 14800]
+}

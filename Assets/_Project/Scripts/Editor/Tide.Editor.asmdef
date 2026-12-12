@@ -1,0 +1,19 @@
+{
+    "name": "Tide.Editor",
+    "rootNamespace": "Tide.EditorTools",
+    "references": [
+        "Tide.Core",
+        "Tide.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

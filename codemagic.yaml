@@ -1,0 +1,71 @@
+# Codemagic CI/CD Pipeline for Ocean Tide Match (iOS App Store + Google Play)
+workflows:
+  ios-appstore-release:
+    name: Ocean Tide Match - iOS (TestFlight & App Store)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic_asc_key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.husseingames.oceantidematch
+      vars:
+        XCODE_PROJECT_DIR: "Builds/iOS/XcodeProject"
+        XCODE_SCHEME: "Unity-iPhone"
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Verify exported Xcode project
+        script: |
+          if [ ! -d "$XCODE_PROJECT_DIR/Unity-iPhone.xcodeproj" ]; then
+            echo "ERROR: Export iOS Xcode project from Unity first into $XCODE_PROJECT_DIR"
+            exit 1
+          fi
+      - name: Install CocoaPods (if present)
+        script: |
+          cd "$XCODE_PROJECT_DIR"
+          if [ -f "Podfile" ]; then pod install --repo-update; fi
+      - name: Apply App Store signing profiles
+        script: |
+          xcode-project use-profiles --project "$XCODE_PROJECT_DIR/Unity-iPhone.xcodeproj"
+      - name: Build signed IPA
+        script: |
+          cd "$XCODE_PROJECT_DIR"
+          if [ -d "Unity-iPhone.xcworkspace" ]; then
+            xcode-project build-ipa --workspace "Unity-iPhone.xcworkspace" --scheme "$XCODE_SCHEME"
+          else
+            xcode-project build-ipa --project "Unity-iPhone.xcodeproj" --scheme "$XCODE_SCHEME"
+          fi
+    artifacts:
+      - $XCODE_PROJECT_DIR/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  android-google-play-upload:
+    name: Ocean Tide Match - Google Play (Internal Track)
+    max_build_duration: 30
+    instance_type: linux_x2
+    environment:
+      groups:
+        - google_play_credentials
+      vars:
+        AAB_PATH: "Builds/Android/OceanTideMatch.aab"
+    scripts:
+      - name: Verify signed AAB artifact
+        script: |
+          if [ ! -f "$AAB_PATH" ]; then
+            echo "ERROR: Build OceanTideMatch.aab from Unity first"
+            exit 1
+          fi
+          ls -lh "$AAB_PATH"
+    artifacts:
+      - Builds/Android/OceanTideMatch.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true

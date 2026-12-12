@@ -1,0 +1,36 @@
+{
+  "id": 318, "region": 3, "difficulty": 4,
+  "w": 8, "h": 9, "moves": 27, "colors": 5, "seed": 2518255,
+  "mask": [
+    "..####..",
+    ".######.",
+    "########",
+    "########",
+    "########",
+    "########",
+    "########",
+    ".######.",
+    "..####.."
+  ],
+  "cells": [
+    {"x": 3, "y": 1, "layers": ["block2"]},
+    {"x": 0, "y": 2, "layers": ["source"]},
+    {"x": 3, "y": 2, "layers": ["block2"]},
+    {"x": 7, "y": 2, "layers": ["block2"]},
+    {"x": 1, "y": 3, "layers": ["block2"]},
+    {"x": 2, "y": 3, "layers": ["block2"]},
+    {"x": 3, "y": 3, "layers": ["source"]},
+    {"x": 7, "y": 4, "layers": ["source"]},
+    {"x": 0, "y": 5, "layers": ["block2"]},
+    {"x": 2, "y": 5, "layers": ["block2"]},
+    {"x": 4, "y": 6, "layers": ["block1"]}
+  ],
+  "treasures": [
+    {"kind": "chest", "x": 1, "y": 3, "w": 2, "h": 1},
+    {"kind": "chest", "x": 3, "y": 1, "w": 1, "h": 2},
+    {"kind": "pot", "x": 2, "y": 5, "w": 1, "h": 1}
+  ],
+  "liquid": { "start": 1, "risePerSource": 2, "target": 7 },
+  "goal": "treasure",
+  "stars": [100, 10200, 15300]
+}
