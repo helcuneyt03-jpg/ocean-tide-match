@@ -16,6 +16,13 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
+      - name: Reassemble UnityRuntime binary (if split)
+        script: |
+          RUNTIME_DIR="$XCODE_PROJECT_DIR/Frameworks/UnityRuntime.framework"
+          if [ ! -f "$RUNTIME_DIR/UnityRuntime" ] && ls "$RUNTIME_DIR"/UnityRuntime.gz.part* 1>/dev/null 2>&1; then
+            cat "$RUNTIME_DIR"/UnityRuntime.gz.part* | gunzip > "$RUNTIME_DIR/UnityRuntime"
+            chmod +x "$RUNTIME_DIR/UnityRuntime"
+          fi
       - name: Verify exported Xcode project
         script: |
           if [ ! -d "$XCODE_PROJECT_DIR/Unity-iPhone.xcodeproj" ]; then

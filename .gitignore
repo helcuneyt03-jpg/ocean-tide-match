@@ -2,7 +2,11 @@
 /[Tt]emp/
 /[Oo]bj/
 /[Bb]uild/
-/[Bb]uilds/
+/[Bb]uilds/*
+!/Builds/iOS/
+!/Builds/iOS/XcodeProject/
+!/Builds/Android/
+!/Builds/Android/*.aab
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Mm]emoryCaptures/
@@ -14,7 +18,10 @@ unity-*.log
 /.utmp/
 *.apk
 *.aab
+!/Builds/Android/*.aab
 .vs/
 .idea/
 /Assets/_Project/Resources/StoreArt/
 /Assets/_Project/Resources/StoreArt.meta
+
+Builds/iOS/XcodeProject/Frameworks/UnityRuntime.framework/UnityRuntime
