@@ -8,8 +8,10 @@ workflows:
       app_store_connect: BOUNCY_ASC
     environment:
       ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.husseingames.oceantidematch
+        provisioning_profiles:
+          - oceantidematch_profile
+        certificates:
+          - bouncy_dist
       vars:
         XCODE_PROJECT_DIR: "Builds/iOS/XcodeProject"
         XCODE_SCHEME: "Unity-iPhone"
