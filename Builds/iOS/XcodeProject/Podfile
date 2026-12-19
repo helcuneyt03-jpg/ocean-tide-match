@@ -1,5 +1,5 @@
 source 'https://cdn.cocoapods.org/'
-platform :ios, '14.0'
+platform :ios, '15.0'
 
 target 'UnityFramework' do
   pod 'Google-Mobile-Ads-SDK', '~> 13.12'
@@ -11,7 +11,7 @@ use_frameworks! :linkage => :static
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
-      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '14.0'
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
       config.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
       config.build_settings['CODE_SIGNING_REQUIRED'] = 'NO'
       config.build_settings['EXPANDED_CODE_SIGN_IDENTITY'] = ''
@@ -21,6 +21,7 @@ post_install do |installer|
   installer.aggregate_targets.each do |agg|
     agg.user_project.native_targets.each do |t|
       t.build_configurations.each do |config|
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
         config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'NO'
       end
     end
