@@ -3,20 +3,20 @@ extern "C" void RegisterStaticallyLinkedModulesGranular()
 	void RegisterModule_Scripting();
 	RegisterModule_Scripting();
 
-	void RegisterModule_Mathematics();
-	RegisterModule_Mathematics();
-
 	void RegisterModule_Core();
 	RegisterModule_Core();
 
-	void RegisterModule_Animation();
-	RegisterModule_Animation();
+	void RegisterModule_JSONSerialize();
+	RegisterModule_JSONSerialize();
+
+	void RegisterModule_AndroidJNI();
+	RegisterModule_AndroidJNI();
 
 	void RegisterModule_Audio();
 	RegisterModule_Audio();
 
-	void RegisterModule_Burst();
-	RegisterModule_Burst();
+	void RegisterModule_ContentLoad();
+	RegisterModule_ContentLoad();
 
 	void RegisterModule_GameCenter();
 	RegisterModule_GameCenter();
@@ -24,8 +24,8 @@ extern "C" void RegisterStaticallyLinkedModulesGranular()
 	void RegisterModule_GraphicsStateCollectionSerializer();
 	RegisterModule_GraphicsStateCollectionSerializer();
 
-	void RegisterModule_Grid();
-	RegisterModule_Grid();
+	void RegisterModule_HierarchyCore();
+	RegisterModule_HierarchyCore();
 
 	void RegisterModule_IMGUI();
 	RegisterModule_IMGUI();
@@ -39,14 +39,17 @@ extern "C" void RegisterStaticallyLinkedModulesGranular()
 	void RegisterModule_InputForUI();
 	RegisterModule_InputForUI();
 
-	void RegisterModule_JSONSerialize();
-	RegisterModule_JSONSerialize();
+	void RegisterModule_Mathematics();
+	RegisterModule_Mathematics();
 
-	void RegisterModule_ContentLoad();
-	RegisterModule_ContentLoad();
+	void RegisterModule_Animation();
+	RegisterModule_Animation();
 
-	void RegisterModule_HierarchyCore();
-	RegisterModule_HierarchyCore();
+	void RegisterModule_Burst();
+	RegisterModule_Burst();
+
+	void RegisterModule_Grid();
+	RegisterModule_Grid();
 
 	void RegisterModule_ManagedKernel();
 	RegisterModule_ManagedKernel();
@@ -75,6 +78,9 @@ extern "C" void RegisterStaticallyLinkedModulesGranular()
 	void RegisterModule_SpriteMask();
 	RegisterModule_SpriteMask();
 
+	void RegisterModule_TLS();
+	RegisterModule_TLS();
+
 	void RegisterModule_Tetgen();
 	RegisterModule_Tetgen();
 
@@ -98,6 +104,9 @@ extern "C" void RegisterStaticallyLinkedModulesGranular()
 
 	void RegisterModule_UIElements();
 	RegisterModule_UIElements();
+
+	void RegisterModule_UnityWebRequest();
+	RegisterModule_UnityWebRequest();
 
 }
 

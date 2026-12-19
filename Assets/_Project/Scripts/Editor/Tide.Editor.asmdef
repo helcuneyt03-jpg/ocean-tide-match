@@ -3,7 +3,8 @@
     "rootNamespace": "Tide.EditorTools",
     "references": [
         "Tide.Core",
-        "Tide.Game"
+        "Tide.Game",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"

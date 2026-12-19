@@ -19925,7 +19925,7 @@ IL_0066:
 		L_23 = String_get_Length_m42625D67623FA5CC7A44D47425CE86FB946542D2_inline(L_22, NULL);
 		NullCheck(L_21);
 		int32_t L_24;
-		L_24 = VirtualFuncInvoker1< int32_t, int32_t >::Invoke(30, L_21, L_23);
+		L_24 = VirtualFuncInvoker1< int32_t, int32_t >::Invoke(31, L_21, L_23);
 		V_5 = L_24;
 		int32_t L_25 = V_5;
 		int32_t L_26;
@@ -19961,7 +19961,7 @@ IL_00a0:
 		Span_1_tDADAC65069DFE6B57C458109115ECD795ED39305 L_34 = V_6;
 		NullCheck(L_31);
 		int32_t L_35;
-		L_35 = VirtualFuncInvoker2< int32_t, ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1, Span_1_tDADAC65069DFE6B57C458109115ECD795ED39305 >::Invoke(37, L_31, L_33, L_34);
+		L_35 = VirtualFuncInvoker2< int32_t, ReadOnlySpan_1_t59614EA6E51A945A32B02AB17FBCBDF9A5C419C1, Span_1_tDADAC65069DFE6B57C458109115ECD795ED39305 >::Invoke(38, L_31, L_33, L_34);
 		V_7 = L_35;
 		uint8_t* L_36;
 		L_36 = Span_1_GetPinnableReference_m55DA180AC02A047DAC0626C7B8CBC2E87626DD0C((&V_6), NULL);

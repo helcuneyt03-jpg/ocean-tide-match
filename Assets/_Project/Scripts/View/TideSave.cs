@@ -291,7 +291,13 @@ namespace Tide.View
     public static class TideSave
     {
         static TideSaveData _data;
-        static string SavePath => Path.Combine(Application.persistentDataPath, "tide_save.json");
+        static string _folderOverride;
+
+        /// <summary>Tests point the save at a temporary folder; setting it forgets the loaded save.</summary>
+        public static string FolderOverride { get => _folderOverride; set { _folderOverride = value; _data = null; } }
+
+        static string Folder => _folderOverride ?? Application.persistentDataPath;
+        static string SavePath => Path.Combine(Folder, "tide_save.json");
 
         public static TideSaveData Data
         {
@@ -320,8 +326,8 @@ namespace Tide.View
 
     public static class TideMonetization
     {
-        public const string AndroidAppId = "ca-app-pub-3940256099942544~3347511713";
-        public const string IosAppId = "ca-app-pub-3940256099942544~1458002511";
+        public const string AndroidAppId = "ca-app-pub-2475856900887449~8695708540";
+        public const string IosAppId = "ca-app-pub-2475856900887449~3350389231";
         public const string SkuCoins600 = "ocean_coins_600";
         public const string SkuCoins2200 = "ocean_coins_2200";
         public const string SkuRemoveAds = "remove_ads";
@@ -347,7 +353,7 @@ namespace Tide.View
         public static void ShowRewarded(string placement, Action onRewarded)
         {
             Debug.Log($"[Monetization/Tide] Rewarded ad: {placement}");
-            onRewarded?.Invoke();
+            AdMobBridge.ShowRewarded(onRewarded);
         }
 
         public static void OnLevelCompleted(int levelId)
@@ -357,7 +363,7 @@ namespace Tide.View
             if (_winsSinceAd >= 3)
             {
                 _winsSinceAd = 0;
-                Debug.Log($"[Monetization/Tide] Interstitial after level {levelId}");
+                AdMobBridge.ShowInterstitial();
             }
         }
 

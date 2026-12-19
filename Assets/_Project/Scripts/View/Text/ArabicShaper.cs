@@ -73,6 +73,8 @@ namespace Tide.View
         static bool IsHaraka(char c) => c >= 'ً' && c <= 'ْ';
         static bool IsLetter(char c) => Forms.ContainsKey(c);
         static bool JoinsNext(char c) => Forms.TryGetValue(c, out var f) && f[2] != '\0';
+        // Hamza (ء) joins neither side, so the letter before it takes its final (or isolated) form.
+        static bool JoinsPrev(char c) => IsLetter(c) && c != 'ء';
 
         /// <summary>Full pipeline: shape + reorder for display. Safe to call on non-Arabic text (returns it unchanged).</summary>
         public static string Shape(string logical)
@@ -93,7 +95,7 @@ namespace Tide.View
                 if (!IsLetter(c)) { sb.Append(c); continue; }
 
                 char prev = PrevLetter(s, i);
-                bool connectsPrev = prev != '\0' && JoinsNext(prev);
+                bool connectsPrev = prev != '\0' && JoinsNext(prev) && JoinsPrev(c);
 
                 // Lam-alef ligature
                 if (c == 'ل')
@@ -109,14 +111,17 @@ namespace Tide.View
                 }
 
                 int nextIdx = NextLetterIndex(s, i);
-                bool connectsNext = JoinsNext(c) && nextIdx >= 0;
+                bool connectsNext = JoinsNext(c) && nextIdx >= 0 && JoinsPrev(s[nextIdx]);
                 var forms = Forms[c];
                 char outC;
                 if (connectsPrev && connectsNext) outC = forms[3];
                 else if (connectsPrev) outC = forms[1];
                 else if (connectsNext) outC = forms[2];
-                else outC = forms[0];
-                sb.Append(outC == '\0' ? forms[0] : outC);
+                else outC = '\0';
+                // A letter that stands alone is written as itself. The game fonts (Lalezar, Cairo) have no
+                // isolated presentation forms (FExx); without a shaping engine the base letter already draws
+                // the isolated shape, while an isolated form would be borrowed from another font.
+                sb.Append(outC == '\0' ? c : outC);
             }
             return sb.ToString();
         }

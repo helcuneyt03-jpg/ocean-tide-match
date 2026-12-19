@@ -18,7 +18,7 @@ namespace Tide.EditorTools
         public const string Company = "HusseinGames";
         public const string Product = "Ocean Tide Match";
         public const string BundleId = "com.husseingames.oceantidematch";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         [MenuItem("Tide/Setup Project")]
         public static void Setup()
@@ -65,11 +65,11 @@ namespace Tide.EditorTools
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-            PlayerSettings.Android.bundleVersionCode = 1;
+            PlayerSettings.Android.bundleVersionCode = 2;
 
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
-            PlayerSettings.iOS.buildNumber = "1";
+            PlayerSettings.iOS.buildNumber = "2";
             PlayerSettings.iOS.targetOSVersionString = "14.0";
             PlayerSettings.iOS.appleEnableAutomaticSigning = true;
             AssetDatabase.SaveAssets();
@@ -125,6 +125,66 @@ namespace Tide.EditorTools
             Debug.Log($"[Tide] iOS Xcode export: {report.summary.result} -> {outPath}");
             if (Application.isBatchMode)
                 EditorApplication.Exit(report.summary.result == BuildResult.Succeeded ? 0 : 1);
+        }
+
+        /// <summary>
+        /// Visual check of Arabic shaping in our fonts with the same legacy UI Text the game uses: words that broke
+        /// in another game (letters moved or dropped), each in the title font and the body font.
+        /// Writes replica/clone-screens/arabic-check.png.
+        /// </summary>
+        [MenuItem("Tide/Arabic Check")]
+        public static void ArabicCheck()
+        {
+            const int width = 1400, height = 1000;
+            var rt = new RenderTexture(width, height, 24);
+            var camGo = new GameObject("ArabicCheckCam");
+            var cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.07f, 0.2f, 0.36f);
+            cam.orthographic = true;
+            cam.targetTexture = rt;
+            var canvasGo = new GameObject("ArabicCheckCanvas", typeof(Canvas));
+            var canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = cam;
+            canvas.planeDistance = 1f;
+
+            string[] words = { "قزح", "قوس قزح", "جواهر", "جواهر الغابة", "مملكة الاعماق", "الاعدادات", "خليج المرجان" };
+            Font[] fonts = { Resources.Load<Font>("Fonts/Lalezar-Regular"), Resources.Load<Font>("Fonts/Cairo-Bold") };
+            for (int c = 0; c < fonts.Length; c++)
+                for (int r = 0; r < words.Length; r++)
+                {
+                    var go = new GameObject("Word", typeof(RectTransform));
+                    go.transform.SetParent(canvasGo.transform, false);
+                    var rect = (RectTransform)go.transform;
+                    rect.anchorMin = rect.anchorMax = new Vector2(c == 0 ? 0.27f : 0.73f, 1f - (r + 0.75f) / (words.Length + 0.5f));
+                    rect.sizeDelta = new Vector2(660, 120);
+                    var t = go.AddComponent<UnityEngine.UI.Text>();
+                    t.font = fonts[c];
+                    t.fontSize = 66;
+                    t.alignment = TextAnchor.MiddleCenter;
+                    t.color = Color.white;
+                    t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    t.verticalOverflow = VerticalWrapMode.Overflow;
+                    t.text = ArabicShaper.Shape(words[r]);
+                }
+
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            cam.targetTexture = null;
+
+            var dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../replica/clone-screens"));
+            Directory.CreateDirectory(dir);
+            File.WriteAllBytes(Path.Combine(dir, "arabic-check.png"), tex.EncodeToPNG());
+            Debug.Log("[Tide] arabic check written");
+            UnityEngine.Object.DestroyImmediate(canvasGo);
+            UnityEngine.Object.DestroyImmediate(camGo);
+            rt.Release();
         }
 
         [MenuItem("Tide/Screenshot Board")]
